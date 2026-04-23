@@ -713,6 +713,7 @@ export const RunStartQuest: Quest = {
         get("trainsetPosition") > 0 ||
         turnsPlayed() > 0 ||
         get("hasMaydayContract") ||
+        (!canScreech() && haveAndNotExcluded($familiar`Patriotic Eagle`) && !get("instant_skipPatrioticScreech", false)) ||
         get("instant_skipEarlyTrainsetMeat", false),
       do: () => (canScreech() ? $location`Noob Cave` : $location`The Dire Warren`), // Use a non-wanderer zone unless we need to screech
       combat: new CombatStrategy().macro(
